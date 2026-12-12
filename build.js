@@ -1,5 +1,5 @@
-// Renders INFO.md into public/index.html between the INFO:START/END markers.
-import { readFileSync, writeFileSync } from "node:fs";
+// Renders INFO.md into template.html and writes the result to public/index.html.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { marked } from "marked";
 
 marked.use({
@@ -15,12 +15,9 @@ marked.use({
   },
 });
 
-const page = "public/index.html";
 const html = marked.parse(readFileSync("INFO.md", "utf8"));
-const out = readFileSync(page, "utf8").replace(
-  /(<!-- INFO:START -->\n)[\s\S]*(<!-- INFO:END -->)/,
-  // function replacement so "$" in INFO.md isn't treated as a pattern
-  (_, start, end) => start + html + end,
-);
-if (!out.includes(html)) throw new Error(`INFO markers not found in ${page}`);
-writeFileSync(page, out);
+const template = readFileSync("template.html", "utf8");
+if (!template.includes("<!-- INFO -->")) throw new Error("<!-- INFO --> marker not found in template.html");
+mkdirSync("public", { recursive: true });
+// function replacement so "$" in INFO.md isn't treated as a pattern
+writeFileSync("public/index.html", template.replace("<!-- INFO -->", () => html));

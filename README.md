@@ -1,19 +1,19 @@
 # Blåtur 2027
 
-Static info page for the blåtur. The page content lives in `INFO.md` and is rendered into `public/index.html`.
+Static info page for the blåtur. The page content lives in `INFO.md` and is rendered into `template.html`, giving `public/index.html`, which is hosted on GitHub Pages.
 
 ## Usage (locally)
 
 1. Install dependencies (once): `npm install`
 2. Edit `INFO.md` with the meetup time, location, packing list, etc.
-3. Build the page: `npm run build`
-4. Commit both `INFO.md` and `public/index.html`.
-
-`public/index.html` is the whole site and can be served by any static host.
+3. Build the page: `npm run build`, then open `public/index.html` to preview it
+4. Commit `INFO.md`. `public/` is build output and is not committed.
 
 ## Deploy
 
-When you push changes to `INFO.md` (or the build files) to `main`, `.github/workflows/build.yml` rebuilds `public/index.html` and commits it back if it changed. So you can edit `INFO.md` directly on GitHub and skip steps 1, 3 and 4; run `git pull` afterwards before editing locally.
+When you push changes to `INFO.md`, `template.html` (or the build files) to `main`, `.github/workflows/build.yml` builds the page and deploys it to GitHub Pages. So you can edit `INFO.md` directly on GitHub and skip the steps above.
+
+This needs **Settings → Pages → Source** set to **GitHub Actions** (once per repo).
 
 ## Markdown tips
 
@@ -32,4 +32,4 @@ When you push changes to `INFO.md` (or the build files) to `main`, `.github/work
 
 ## Styling
 
-The CSS is in the `<style>` block in `public/index.html`. The build only replaces the content between `<!-- INFO:START -->` and `<!-- INFO:END -->`, so style changes are kept.
+The CSS is in the `<style>` block in `template.html`. The build replaces `<!-- INFO -->` with the rendered `INFO.md`.
